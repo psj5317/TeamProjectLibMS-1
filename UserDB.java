@@ -1,3 +1,4 @@
+import java.util.HashMap;
 
 /**
  * 이용자 객체를 저장하는 클래스
@@ -7,14 +8,14 @@
  */
 public class UserDB
 {
-
+    private HashMap<String, User> db;
     /**
      * UserDB 클래스의 객체 생성자
      *
      */
     public UserDB()
     {
-                
+        this.db = new HashMap<String, User>();                
     }
 
     /**
@@ -25,7 +26,7 @@ public class UserDB
      */
     public User search(String stID)
     {
-
+        db.get(stID);
     }
 
     /**
@@ -35,7 +36,7 @@ public class UserDB
      */
     public void addUser(User user)
     {
-
+        db.put(user.getStID(), user);
     }
 
 }

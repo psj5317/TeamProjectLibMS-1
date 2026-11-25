@@ -31,7 +31,7 @@ public class NewLibMS
      *         bookID : 책 번호
      * 
      */
-    public void borrowBook(String userID,String bookID)
+    public void borrowBook(String userID,int bookID)
     {
         Book book = bookDB.search(bookID);
         User user = userDB.search(userID);
@@ -39,7 +39,7 @@ public class NewLibMS
         user.display();
         boolean resultBook = book.check();
         boolean resultUser = user.check();
-
+        
         if(resultBook == false && resultUser==false){
             System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
         }
@@ -52,6 +52,11 @@ public class NewLibMS
         else{
             Loan loan = new Loan(user, book);
             loan.display();
+            
+            loan.connect(book,user);            
+            book.connect(loan);
+            user.connect(loan);
+            
             loanDB.addLoan(loan);
         }
     }
@@ -65,8 +70,8 @@ public class NewLibMS
      */
     public void registerBook(String title, String author)
     {
-        String bookID = bookDB.getNewID();
-        Book book = new Book(title, author, bookID);
+        int bookID = bookDB.getNewID();
+        Book book = new Book(bookID, title, author);
         bookDB.addBook(book);
         System.out.println("신규 책 등록이 완료되었습니다!");
     }
@@ -86,6 +91,16 @@ public class NewLibMS
             userDB.addUser(user);
             System.out.println("신규 이용자 등록이 완료되었습니다.");
         }
+    }
+    
+    /**
+     * 책을 반납하는 메소드
+     *
+     * @param  bookID  반납할 책 등록번호
+     */
+    public void returnBook(int bookID)
+    {
         
     }
+
 }

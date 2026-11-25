@@ -9,7 +9,7 @@ public class User
 {
     private String name;
     private String stID;
-    Loan loan;
+    Loan loanData;
     /**
      * User 클래스의 객체 생성자
      */
@@ -17,7 +17,7 @@ public class User
     {
         this.stID = stID;
         this.name = name;
-        loan.user = this;
+        loanData.borrower = this;
     }
 
     /**
@@ -36,6 +36,54 @@ public class User
      */
     public boolean check()
     {
-        
+        if(this.loanData != null){
+            return true;
+        }
+        return false;
     }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public String getStID()
+    {
+        return stID;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void connect(Loan loan)
+    {
+        this.loanData = loan;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void setBan(int overdueDays)
+    {
+
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void disconnect()
+    {
+        this.loanData = null;
+    }
+
 }

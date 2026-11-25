@@ -6,21 +6,21 @@
  * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
  * @version (2026/11/09)
  */
-public class Book
+public class Book implements Comparable
 {
     private String author;
-    private String bookID;
+    private int bookID;
     private String title;
-    Loan loan;
+    Loan loanData;
     /**
      * Book 클래스의 객체 생성자
      */
-    public Book(String bookID, String title, String author)
+    public Book(int bookID, String title, String author)
     {
         this.bookID = bookID;
         this.title = title;
         this.author = author;
-        loan.book = this;
+        loanData.bookData = this;
     }
 
     /**
@@ -29,7 +29,7 @@ public class Book
      */
     public void display()
     {
-        
+
     }
 
     /**
@@ -39,6 +39,60 @@ public class Book
      */
     public boolean check()
     {
-        
+        if(this.loanData != null){
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public int getBookID()
+    {
+        return bookID;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void connect(Loan loan)
+    {
+        this.loanData = loan;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void disconnect()
+    {
+        this.loanData = null;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public int compareTo(Object obj)
+    {
+        Book book = (Book)obj;
+        if(book.bookID == this.bookID){
+            return 0;
+        } else if(book.bookID < this.bookID){
+            return 1;
+        } else{
+            return -1;
+        }
     }
 }

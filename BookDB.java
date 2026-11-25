@@ -1,3 +1,4 @@
+import java.util.TreeSet;
 
 /**
  * 책 객체를 저장하는 클래스.
@@ -6,14 +7,16 @@
  * @version (2026/11/09)
  */
 public class BookDB
-{   
+{      
+    private int nextID = 0;
+    TreeSet<Book> db;
     /**
      * BookDB 클래스의 객체 생성자
      *
      */
     public BookDB()
     {
-        
+        this.db = new TreeSet<Book>();
     }
 
     /**
@@ -22,18 +25,24 @@ public class BookDB
      * @param    bookID : 찾을 책 아이다
      * @return   찾은 책
      */
-    public Book search(String bookID)
-    {
-        
+    public Book search(int bookID)
+    {   
+        for(Book book : db){
+            if(book.getBookID() == bookID){
+                return book;
+            }
+        }
+        return null;
     }
 
     /**
-     * 현재 BookDB의 크기에 + 1 반환하는 메소드
+     * bookID를 할당하는 메소드
      *
      */
-    public String getNewID()
+    public int getNewID()
     {
-
+        nextID += 1;
+        return nextID;
     }
 
     /**
@@ -43,6 +52,6 @@ public class BookDB
      */
     public void addBook(Book book)
     {
-        //집약관계 표시를 위한 메소드롷 구현은 나중에~
+        db.add(book);
     }
 }
