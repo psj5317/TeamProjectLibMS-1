@@ -1,10 +1,10 @@
 import java.util.ArrayList;
 
 /**
- * ReturnDB 클래스의 설명을 작성하세요.
+ * 반납객체를 저장하는 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
+ * @version (2026/11/29)
  */
 public class ReturnDB
 {   
@@ -18,10 +18,8 @@ public class ReturnDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 반남 객체를 저장할 데이터베이스를 초기화하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
      */
     public void setReturnDB()
     {
