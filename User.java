@@ -11,7 +11,7 @@ public class User
     private String name;
     private String stID;
     Loan loanData;
-    LocalDate banDate;
+    private LocalDate banDate;
     /**
      * User 클래스의 객체 생성자
      */

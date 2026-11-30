@@ -50,7 +50,7 @@ public class BookDB
      */
     public int getNewID()
     {
-        nextID += 1;
+        this.nextID += 1;
         return nextID;
     }
 
