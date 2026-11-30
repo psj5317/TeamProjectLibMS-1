@@ -15,7 +15,16 @@ public class UserDB
      */
     public UserDB()
     {
-        this.db = new HashMap<String, User>();                
+                       
+    }
+
+    /**
+     * 이용자를 저장할 데이터베이스를 초기화하는 메소드
+     *
+     */
+    public void setUserDB()
+    {
+        this.db = new HashMap<String, User>();          
     }
 
     /**
@@ -26,7 +35,19 @@ public class UserDB
      */
     public User search(String stID)
     {
-        db.get(stID);
+        return db.get(stID);
+    }
+    
+        /**
+     * 이용자DB에 이미 이용자가 있는지 확인하는 메소드
+     *
+     * @param  stID 새로 추가하려고 하는 이용자의 학번
+     * @return    boolean : 이용자 등록 여부
+     */
+    public boolean contains(String stID)
+    {
+        boolean alreadyUser = db.containsKey(stID);
+        return alreadyUser;
     }
 
     /**
@@ -37,6 +58,16 @@ public class UserDB
     public void addUser(User user)
     {
         db.put(user.getStID(), user);
+    }
+    
+    /**
+     * 이용자 객체를 삭제하는 메소드
+     *
+     * @param  stID : 삭제할 이용자의 학번
+     */
+    public void deleteUser(String stID)
+    {
+        db.remove(stID);
     }
 
 }

@@ -6,7 +6,7 @@
  * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
  * @version (2026/11/09)
  */
-public class Book implements Comparable
+public class Book
 {
     private String author;
     private int bookID;
@@ -20,7 +20,7 @@ public class Book implements Comparable
         this.bookID = bookID;
         this.title = title;
         this.author = author;
-        loanData.bookData = this;
+        loanData.borrowedBook = this;
     }
 
     /**
@@ -46,10 +46,9 @@ public class Book implements Comparable
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 책의 등록번호를 반환하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    int : 책 등록번호
      */
     public int getBookID()
     {
@@ -57,10 +56,9 @@ public class Book implements Comparable
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출객체와 링크를 연결하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  loan : 링크시킬 대출객체
      */
     public void connect(Loan loan)
     {
@@ -68,31 +66,12 @@ public class Book implements Comparable
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출객체와 링크를 끊는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
      */
     public void disconnect()
     {
         this.loanData = null;
     }
 
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public int compareTo(Object obj)
-    {
-        Book book = (Book)obj;
-        if(book.bookID == this.bookID){
-            return 0;
-        } else if(book.bookID < this.bookID){
-            return 1;
-        } else{
-            return -1;
-        }
-    }
 }

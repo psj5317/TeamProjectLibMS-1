@@ -16,6 +16,15 @@ public class BookDB
      */
     public BookDB()
     {
+
+    }
+
+    /**
+     * 책을 저장할 데이터베이스를 초기화하는 메소드
+     *
+     */
+    public void setBookDB()
+    {
         this.db = new TreeSet<Book>();
     }
 
@@ -53,5 +62,15 @@ public class BookDB
     public void addBook(Book book)
     {
         db.add(book);
+    }
+    
+    /**
+     * 책 객체를 삭제하는 메소드
+     *
+     * @param  bookID : 삭제할 책의 책 등록번호
+     */
+    public void deleteBook(int bookID)
+    {
+        db.remove(bookID);
     }
 }

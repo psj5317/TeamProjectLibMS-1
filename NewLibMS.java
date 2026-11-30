@@ -12,6 +12,7 @@ public class NewLibMS
     private BookDB bookDB;
     private LoanDB loanDB;
     private UserDB userDB;
+    private ReturnDB returnDB;
 
     /**
      * NewLibMS 클래스의 객체 생성자
@@ -20,8 +21,13 @@ public class NewLibMS
     public NewLibMS(){
         this.libName = "";
         this.bookDB = new BookDB();
+        bookDB.setBookDB();
         this.loanDB = new LoanDB();
+        loanDB.setLoanDB();
         this.userDB = new UserDB();
+        userDB.setUserDB();
+        this.returnDB = new ReturnDB();
+        returnDB.setReturnDB();
     }
 
     /**
@@ -100,7 +106,79 @@ public class NewLibMS
      */
     public void returnBook(int bookID)
     {
+       Book book = bookDB.search(bookID);
+       if(book.loanData == null){
+           System.out.println("대출 중인 책이 아님!");
+       }else{
+           Loan loanData = book.loanData;
+           User borrower = loanData.borrower;
+           boolean overdue = loanData.checkOverdue();
+           
+           if(overdue){
+               long overdueDays = loanData.getOverdueDays();
+               borrower.setBan(overdueDays);
+           }
+           Return returnData = new Return(loanData);
+           
+           returnDB.addReturn(returnData);
+           
+           borrower.disconnect();
+           book.disconnect();
+           loanData.disconnect();
+           
+           loanDB.deleteLoan(bookID);
+           
+           System.out.println("반납이 완료되었습니다!");
+       }
+    }
+
+    /**
+     * DB에서 이용자를 삭제하는 메소드
+     *
+     * @param  stID : 삭제할 이용자의 학번
+     */
+    public void deleteUser(String stID)
+    {
+        User user = userDB. search(stID);
+        if(user == null){
+            System.out.println("등록된 이용자가 아님!");
+            return;
+        }
+
+        boolean checkResult = user.check();
+        if(checkResult == true){
+            System.out.println("대출중인 책이 있으므로 삭제할 수 없습니다.");
+            return;
+        }
+        else{
+            userDB.deleteUser(stID);
+        }
+        System.out.println("이용자 삭제가 완료되었습니다.");
+    }
+
+    /**
+     * DB에서 책을 삭제하는 메소드
+     *
+     * @param  bookID : 삭제할 책의 책 등록번호
+     */
+    public void deleteBook(int bookID)
+    {
+        Book book = bookDB.search(bookID);
+        if(book == null){
+            System.out.println("등록된 책이 아님!");
+            return;
+        }
         
+        boolean checkResult = book.check();
+        if(checkResult == true){
+            System.out.println("대출중인 책 이므로 삭제할 수 없습니다!");
+            return;
+        }
+        else{
+            bookDB.deleteBook(bookID);
+        }
+        System.out.println("책 삭제가 완료되었습니다");
     }
 
 }
+

@@ -15,6 +15,15 @@ public class LoanDB
      */
     public LoanDB()
     {
+        
+    }
+
+    /**
+     * 대출 객체를 저장할 데이터베이스를 초기화하는 메소드
+     *
+     */
+    public void setLoanDB()
+    {
         this.db = new HashMap<Integer,Loan>();
     }
 
@@ -25,18 +34,18 @@ public class LoanDB
      */
     public void addLoan(Loan loan)
     {   
-        db.put(loan.bookData.getBookID(),loan);
+        db.put(loan.borrowedBook.getBookID(),loan);
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 책 등록번호로 링크된 대출객체를 찾음
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  bookID 대출된 도서의 책 등록번호
+     * @return Loan   대출된 도서와 링크된 대출객체
      */
     public Loan search(int bookID)
     {
-        db.get(bookID);
+        return db.get(bookID);
     }
 
     /**
@@ -49,6 +58,5 @@ public class LoanDB
     {
         db.remove(bookID);
     }
-
 
 }

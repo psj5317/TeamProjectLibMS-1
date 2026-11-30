@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 
 /**
  * 사용자 객체의 속성과 메소드가 담겨있는 User클래스.
@@ -10,6 +11,7 @@ public class User
     private String name;
     private String stID;
     Loan loanData;
+    LocalDate banDate;
     /**
      * User 클래스의 객체 생성자
      */
@@ -43,10 +45,9 @@ public class User
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 이용자의 학번을 반환하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return   이용자의 학번
      */
     public String getStID()
     {
@@ -54,10 +55,9 @@ public class User
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출 객체와 링크하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  loan : 링크할 대출 객체
      */
     public void connect(Loan loan)
     {
@@ -65,21 +65,19 @@ public class User
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 이용자의 대출제한 일자를 설정하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  overdueDays : 대출 제한 일 수
      */
-    public void setBan(int overdueDays)
+    public void setBan(long overdueDays)
     {
-
+        LocalDate today = LocalDate.now();
+        this.banDate = today.plusDays(overdueDays);
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출 객체와 링크를 끊는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
      */
     public void disconnect()
     {

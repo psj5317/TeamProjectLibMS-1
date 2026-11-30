@@ -8,7 +8,7 @@ import java.time.LocalDate;
  */
 public class Loan
 {
-    Book bookData;
+    Book borrowedBook;
     User borrower;
     private LocalDate dueDate;
     private LocalDate loanDate;
@@ -16,13 +16,13 @@ public class Loan
     /**
      * Loan 클래스의 객체 생성자
      */
-    public Loan(User user, Book book)
+    public Loan(User borrower, Book borrowedBook)
     {
-        this.borrower = user;
-        this.bookData = book;
+        this.borrower = borrower;
+        this.borrowedBook = borrowedBook;
         this.loanDate = loanDate.now();
         this.dueDate = loanDate.plusDays(15);
-        book.loanData = this;
+        borrowedBook.loanData = this;
     }
 
     /**
@@ -33,51 +33,65 @@ public class Loan
     {
 
     }
-    
+
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출자와 대출한 책을 각각 링크시키는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  borrowedBook 링크시킬 대출 객체
+     *         borrower 링크시킬 이용자 객체
      */
     public void connect(Book book, User user)
     {
         this.borrower = user;
-        this.bookData = book;
+        this.borrowedBook = book;
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 반납의 연체여부를 확인하는 메서드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    boolean 연체여부
      */
-    public boolean CheckOverdue()
+    public boolean checkOverdue()
     {
-        
+        LocalDate today = LocalDate.now();
+        if(today.isAfter(this.dueDate)){
+            return true;
+        }
+        else{
+            return false;
+        }
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 연체일수를 계산하는 메서드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    int : 연체일수
      */
-    public int getOverdueDays()
+    public long getOverdueDays()
     {
-
+        long today = LocalDate.now().toEpochDay();
+        long dueDate = this.dueDate.toEpochDay();
+        long overdueDays = (long) (today - dueDate);
+        return overdueDays;
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출한 날짜를 반환하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    LocalDate : 대출한 날짜
      */
-    public void disconnet()
+    public LocalDate getLoanDate()
     {
-        this.bookData = null;
+        return this.loanDate;
+    }
+
+    /**
+     * 대출자와의 링크, 대출한 책과의 링크를 모두 끊는 메소드
+     *
+     */
+    public void disconnect()
+    {
+        this.borrowedBook = null;
         this.borrower = null;
     }
-
 }
