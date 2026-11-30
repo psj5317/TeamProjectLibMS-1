@@ -74,7 +74,7 @@ public class NewLibMS
      *         author : 책의 저자
      * 
      */
-    public void registerBook(String title, String author)
+    public void registerNewBook(String title, String author)
     {
         int bookID = bookDB.getNewID();
         Book book = new Book(bookID, title, author);
@@ -87,10 +87,10 @@ public class NewLibMS
      *
      * @param  stID : 이용자의 학번 , name : 이용자의 이름
      */
-    public void registerUser(String stID, String name)
+    public void registerNewBorrower(String stID, String name)
     {   
-        User findUser = userDB.search(stID);
-        if(findUser != null){
+        boolean alreadyUser = userDB.contains(stID);
+        if(alreadyUser == true){
             System.out.println("이미 등록된 이용자 입니다");
         } else {
             User user = new User(stID,name);
