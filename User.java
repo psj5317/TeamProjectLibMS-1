@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 /**
  * 사용자 객체의 속성과 메소드가 담겨있는 User클래스.
@@ -12,6 +13,7 @@ public class User
     private String stID;
     Loan loanData;
     private LocalDate banDate;
+    private ArrayList<Loan> loanList;
     /**
      * User 클래스의 객체 생성자
      */
@@ -20,6 +22,7 @@ public class User
         this.stID = stID;
         this.name = name;
         loanData.borrower = this;
+        this.loanList = new ArrayList<Loan>();
     }
 
     /**
@@ -38,10 +41,7 @@ public class User
      */
     public boolean check()
     {
-        if(this.loanData != null){
-            return true;
-        }
-        return false;
+        return this.loanList.size() > 3;
     }
 
     /**
@@ -61,7 +61,7 @@ public class User
      */
     public void connect(Loan loan)
     {
-        this.loanData = loan;
+        loanList.add(loan);
     }
 
     /**
@@ -79,9 +79,9 @@ public class User
      * 대출 객체와 링크를 끊는 메소드
      *
      */
-    public void disconnect()
+    public void disconnect(Loan loan)
     {
-        this.loanData = null;
+        loanList.remove(loan);
     }
 
 }

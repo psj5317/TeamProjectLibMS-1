@@ -45,7 +45,7 @@ public class NewLibMS
         user.display();
         boolean resultBook = book.check();
         boolean resultUser = user.check();
-        
+
         if(resultBook == false && resultUser==false){
             System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
         }
@@ -58,11 +58,11 @@ public class NewLibMS
         else{
             Loan loan = new Loan(user, book);
             loan.display();
-            
+
             loan.connect(book,user);            
             book.connect(loan);
             user.connect(loan);
-            
+
             loanDB.addLoan(loan);
         }
     }
@@ -98,7 +98,7 @@ public class NewLibMS
             System.out.println("신규 이용자 등록이 완료되었습니다.");
         }
     }
-    
+
     /**
      * 책을 반납하는 메소드
      *
@@ -106,30 +106,30 @@ public class NewLibMS
      */
     public void returnBook(int bookID)
     {
-       Book book = bookDB.search(bookID);
-       if(book.loanData == null){
-           System.out.println("대출 중인 책이 아님!");
-       }else{
-           Loan loanData = book.loanData;
-           User borrower = loanData.borrower;
-           boolean overdue = loanData.checkOverdue();
-           
-           if(overdue){
-               long overdueDays = loanData.getOverdueDays();
-               borrower.setBan(overdueDays);
-           }
-           Return returnData = new Return(loanData);
-           
-           returnDB.addReturn(returnData);
-           
-           borrower.disconnect();
-           book.disconnect();
-           loanData.disconnect();
-           
-           loanDB.deleteLoan(bookID);
-           
-           System.out.println("반납이 완료되었습니다!");
-       }
+        Book book = bookDB.search(bookID);
+        if(book.loanData == null){
+            System.out.println("대출 중인 책이 아님!");
+        }else{
+            Loan loanData = book.loanData;
+            User borrower = loanData.borrower;
+            boolean overdue = loanData.checkOverdue();
+
+            if(overdue){
+                long overdueDays = loanData.getOverdueDays();
+                borrower.setBan(overdueDays);
+            }
+            Return returnData = new Return(loanData);
+
+            returnDB.addReturn(returnData);
+
+            borrower.disconnect(loanData);
+            book.disconnect();
+            loanData.disconnect();
+
+            loanDB.deleteLoan(bookID);
+
+            System.out.println("반납이 완료되었습니다!");
+        }
     }
 
     /**
@@ -168,7 +168,7 @@ public class NewLibMS
             System.out.println("등록된 책이 아님!");
             return;
         }
-        
+
         boolean checkResult = book.check();
         if(checkResult == true){
             System.out.println("대출중인 책 이므로 삭제할 수 없습니다!");
@@ -179,6 +179,39 @@ public class NewLibMS
         }
         System.out.println("책 삭제가 완료되었습니다");
     }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void displayBooksOnLoan()
+    {
+        bookDB.displayOnLoanBook();
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void displayBooksForLoan()
+    {
+        Iterator<Book> it = bookDB.getDB().iterator();
+        while(it.hasNext()){
+            boolean checkResult = it.next().check();
+            if(checkResult == false){
+                it.next().display();
+                bookDB.updateAllBooksOnLoan = false;
+            }
+        }
+        if(bookDB.updateAllBooksOnLoan){
+            System.out.print("대출 중인 책이 없습니다.");
+        }
+    }
+
 
 }
 

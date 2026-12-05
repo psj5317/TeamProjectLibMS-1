@@ -1,4 +1,5 @@
 import java.util.TreeSet;
+import java.util.Iterator;
 
 /**
  * 책 객체를 저장하는 클래스.
@@ -10,6 +11,7 @@ public class BookDB
 {      
     private int nextID = 0;
     TreeSet<Book> db;
+    boolean updateAllBooksOnLoan;
     /**
      * BookDB 클래스의 객체 생성자
      *
@@ -63,8 +65,19 @@ public class BookDB
     {
         db.add(book);
     }
-    
+
     /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public TreeSet<Book> getDB()
+    {
+        return db;
+    }
+
+     /**
      * 책 객체를 삭제하는 메소드
      *
      * @param  bookID : 삭제할 책의 책 등록번호
@@ -73,4 +86,27 @@ public class BookDB
     {
         db.remove(bookID);
     }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void displayOnLoanBook()
+    {   
+        Iterator<Book> it = db.iterator();
+
+        while(it.hasNext()){
+            boolean checkResult = it.next().check();
+            if(checkResult == false){
+                it.next().display();
+                updateAllBooksOnLoan = false;
+            }
+        }
+        if(updateAllBooksOnLoan){
+            System.out.print("대출 중인 책이 없습니다.");
+        }
+    }
+
 }

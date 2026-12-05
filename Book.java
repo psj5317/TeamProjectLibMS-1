@@ -6,7 +6,7 @@
  * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
  * @version (2026/11/29)
  */
-public class Book
+public class Book implements Comparable
 {
     private String author;
     private int bookID;
@@ -73,5 +73,24 @@ public class Book
     {
         this.loanData = null;
     }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public int compareTo(Object obj)
+    {
+        Book book = (Book)obj;
+        if(book.bookID == this.bookID){
+            return 0;
+        } else if(book.bookID < this.bookID){
+            return 1;
+        } else{
+            return -1;
+        }
+    }  
+    
 
 }
