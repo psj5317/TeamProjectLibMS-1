@@ -21,7 +21,6 @@ public class User
     {
         this.stID = stID;
         this.name = name;
-        loanData.borrower = this;
         this.loanList = new ArrayList<Loan>();
     }
 
@@ -41,7 +40,7 @@ public class User
      */
     public boolean check()
     {
-        return this.loanList.size() > 3;
+        return this.loanList.size() < 3;
     }
 
     /**

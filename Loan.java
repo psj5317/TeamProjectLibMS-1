@@ -12,7 +12,7 @@ public class Loan
     User borrower;
     private LocalDate dueDate;
     private LocalDate loanDate;
-
+    
     /**
      * Loan 클래스의 객체 생성자
      */

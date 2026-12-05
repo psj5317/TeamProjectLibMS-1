@@ -84,7 +84,10 @@ public class BookDB
      */
     public void deleteBook(int bookID)
     {
-        db.remove(bookID);
+        Book book = search(bookID);
+        if(book != null){
+            db.remove(book);
+        }
     }
 
     /**
@@ -98,9 +101,10 @@ public class BookDB
         Iterator<Book> it = db.iterator();
 
         while(it.hasNext()){
-            boolean checkResult = it.next().check();
+            Book book = it.next();
+            boolean checkResult = book.check();
             if(checkResult == false){
-                it.next().display();
+                book.display();
                 updateAllBooksOnLoan = false;
             }
         }

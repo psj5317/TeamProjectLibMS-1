@@ -20,7 +20,7 @@ public class Book implements Comparable
         this.bookID = bookID;
         this.title = title;
         this.author = author;
-        loanData.borrowedBook = this;
+
     }
 
     /**
@@ -39,7 +39,7 @@ public class Book implements Comparable
      */
     public boolean check()
     {
-        if(this.loanData != null){
+        if(this.loanData == null){
             return true;
         }
         return false;

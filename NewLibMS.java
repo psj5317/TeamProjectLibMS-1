@@ -170,7 +170,7 @@ public class NewLibMS
         }
 
         boolean checkResult = book.check();
-        if(checkResult == true){
+        if(checkResult == false){
             System.out.println("대출중인 책 이므로 삭제할 수 없습니다!");
             return;
         }
@@ -201,9 +201,10 @@ public class NewLibMS
     {
         Iterator<Book> it = bookDB.getDB().iterator();
         while(it.hasNext()){
-            boolean checkResult = it.next().check();
-            if(checkResult == false){
-                it.next().display();
+            Book book = it.next();
+            boolean checkResult = book.check();
+            if(checkResult){
+                book.display();
                 bookDB.updateAllBooksOnLoan = false;
             }
         }
@@ -212,6 +213,6 @@ public class NewLibMS
         }
     }
 
-
+    
 }
 
