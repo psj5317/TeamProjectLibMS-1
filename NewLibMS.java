@@ -4,7 +4,7 @@ import java.util.*;
  * 도서관 관리 시스템 클래스
  *
  * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
- * @version (2026/11/29)
+ * @version (2026/12/05)
  */
 public class NewLibMS
 {
@@ -33,14 +33,14 @@ public class NewLibMS
     /**
      * 책을 빌리는 메소드
      *
-     * @param  userID : 학생의 학번
-     *         bookID : 책 번호
+     * @param  stID : 학생의 학번
+     *         bookID : 책 등록번호
      * 
      */
-    public void borrowBook(String userID,int bookID)
+    public void borrowBook(String stID,int bookID)
     {
         Book book = bookDB.search(bookID);
-        User user = userDB.search(userID);
+        User user = userDB.search(stID);
         book.display();
         user.display();
         boolean resultBook = book.check();
@@ -213,6 +213,42 @@ public class NewLibMS
         }
     }
 
-    
-}
+    /**
+     * 책을 빌리는 메소드
+     *
+     * @param  stID : 학생의 학번
+     *         bookID : 책 등록번호
+     */
+    public void longTermBorrowBook(String stID, int bookID)
+    {
+        Book book = bookDB.search(bookID);
+        User user = userDB.search(stID);
+        book.display();
+        user.display();
+        boolean resultBook = book.check();
+        boolean resultUser = user.check();
 
+        if(resultBook == false && resultUser==false){
+            System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
+        }
+        else if(resultBook == true && resultUser == false){
+            System.out.println("이용자가 대출 불가능한 상태입니다!");
+        }
+        else if(resultBook == false && resultUser == true){
+            System.out.println("책이 대출 불가능한 상태입니다!");
+        }
+        else{
+            Loan loan = new Loan(user, book);
+            
+            book.connect(loan);
+            loan.connect(book,user);            
+            user.connect(loan);
+            
+            loan.setLongTermBorrowBookDueDate();
+            
+            loan.display();
+            loanDB.addLoan(loan);
+        }
+    }
+
+}

@@ -4,7 +4,7 @@ import java.time.LocalDate;
  * 대출 정보가 담겨있는 클래스.
  *
  * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
- * @version (2026/11/29)
+ * @version (2026/12/05)
  */
 public class Loan
 {
@@ -12,7 +12,7 @@ public class Loan
     User borrower;
     private LocalDate dueDate;
     private LocalDate loanDate;
-    
+
     /**
      * Loan 클래스의 객체 생성자
      */
@@ -94,4 +94,14 @@ public class Loan
         this.borrowedBook = null;
         this.borrower = null;
     }
+    
+    /**
+     * 장기대출시 반납일을 재설정하는 메소드
+     *
+     */
+    public void setLongTermBorrowBookDueDate()
+    {
+        this.dueDate = loanDate.plusDays(90);
+    }
+
 }
