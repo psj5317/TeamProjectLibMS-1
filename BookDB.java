@@ -15,9 +15,8 @@ public class BookDB
      * BookDB 클래스의 객체 생성자
      *
      */
-    public BookDB()
-    {
-
+    public BookDB(){
+       
     }
 
     /**
@@ -114,8 +113,8 @@ public class BookDB
      * 현재 대출 가능한 책을 출력하는 메서드
      *
      */
-    public void displayBooksForLoan()
-    {
+    public void displayBooksForLoan(){   
+        BookDB bookDB = new BookDB();
         Iterator<Book> it = bookDB.getDB().iterator();
         while(it.hasNext()){
             Book book = it.next();
