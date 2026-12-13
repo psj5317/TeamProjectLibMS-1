@@ -29,39 +29,7 @@ public class NewLibMS
         this.returnDB = new ReturnDB();
         returnDB.setReturnDB();
     }
-    
-        /**
-     * 이용자를 신규 등록하는 메소드 
-     *
-     * @param  stID : 이용자의 학번 , name : 이용자의 이름
-     */
-    public void registerNewBorrower(String stID, String name)
-    {   
-        boolean alreadyUser = userDB.contains(stID);
-        if(alreadyUser == true){
-            System.out.println("이미 등록된 이용자 입니다");
-        } else {
-            User user = new User(stID,name);
-            userDB.addUser(user);
-            System.out.println("신규 이용자 등록이 완료되었습니다.");
-        }
-    }
-    
-    /**
-     * 책을 등록하는 메소드
-     *
-     * @param  title : 책의 제목
-     *         author : 책의 저자
-     * 
-     */
-    public void registerNewBook(String title, String author)
-    {
-        int bookID = bookDB.getNewID();
-        Book book = new Book(bookID, title, author);
-        bookDB.addBook(book);
-        System.out.println("신규 책 등록이 완료되었습니다!");
-    }
-    
+
     /**
      * 책을 빌리는 메소드
      *
@@ -100,54 +68,107 @@ public class NewLibMS
     }
 
     /**
+     * 장기대출하는 메소드
+     *
+     * @param  stID : 학생의 학번
+     *         bookID : 책 등록번호
+     */
+    public void longTermBorrowBook(String stID, int bookID)
+    {
+        Book book = bookDB.search(bookID);
+        User user = userDB.search(stID);
+        book.display();
+        user.display();
+        boolean resultBook = book.check();
+        boolean resultUser = user.check();
+
+        if(resultBook == false && resultUser==false){
+            System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
+        }
+        else if(resultBook == true && resultUser == false){
+            System.out.println("이용자가 대출 불가능한 상태입니다!");
+        }
+        else if(resultBook == false && resultUser == true){
+            System.out.println("책이 대출 불가능한 상태입니다!");
+        }
+        else{
+            Loan loan = new Loan(user, book);
+
+            book.connect(loan);
+            loan.connect(book,user);            
+            user.connect(loan);
+
+            loan.setLongTermBorrowBookDueDate();
+
+            loan.display();
+            loanDB.addLoan(loan);
+        }
+    }
+
+    /**
+     * 책을 등록하는 메소드
+     *
+     * @param  title : 책의 제목
+     *         author : 책의 저자
+     * 
+     */
+    public void registerNewBook(String title, String author)
+    {
+        int bookID = bookDB.getNewID();
+        Book book = new Book(bookID, title, author);
+        bookDB.addBook(book);
+        System.out.println("신규 책 등록이 완료되었습니다!");
+    }
+
+    /**
+     * 이용자를 신규 등록하는 메소드 
+     *
+     * @param   stID : 이용자의 학번
+     *          name : 이용자의 이름
+     */
+    public void registerNewBorrower(String stID, String name)
+    {   
+        boolean alreadyUser = userDB.contains(stID);
+        if(alreadyUser == true){
+            System.out.println("이미 등록된 이용자 입니다 !");
+            return;
+        } 
+        User user = new User(stID,name);
+        userDB.addUser(user);
+        System.out.println("신규 이용자 등록이 완료되었습니다.");
+    }
+
+    /**
      * 책을 반납하는 메소드
      *
      * @param  bookID  반납할 책 등록번호
      */
     public void returnBook(int bookID)
     {
-        Book borrowedBook = bookDB.search(bookID);
-        if(borrowedBook.loanData == null){
+        Book returnedBook = bookDB.search(bookID);
+        if(returnedBook.loanData == null){
             System.out.println("대출 중인 책이 아님!");
-        }else{
-            Loan loanData = borrowedBook.loanData;
-            User borrower = loanData.borrower;
-            boolean overdue = loanData.checkOverdue();
-
-            if(overdue){
-                long overdueDays = loanData.getOverdueDays();
-                borrower.setBan(overdueDays);
-            }
-            Return returnData = new Return(loanData);
-
-            returnDB.addReturn(returnData);
-
-            borrower.disconnect(loanData);
-            borrowedBook.disconnect();
-            loanData.disconnect();
-
-            loanDB.deleteLoan(bookID);
-
-            System.out.println("반납이 완료되었습니다!");
+            return;
         }
-    }
-    
-    /**
-     * 현재 대출중인 책을 출력하는 메서드
-     *
-     */
-    public void displayBooksOnLoan()
-    {
-        bookDB.displayBooksOnLoan();
-    }
-    
-    /**
-     * 현재 대출 가능한 책을 출력하는 메서드
-     *
-     */
-    public void displayBooksForLoan()
-    {
-        bookDB.displayBooksForLoan();
+        Loan loanData = returnedBook.loanData;
+        User returner = loanData.borrower;
+
+        boolean overdue = loanData.checkOverdue();
+        if(overdue == true){
+            long overdueDays = loanData.getOverdueDays();
+            returner.setBan(overdueDays);
+        }
+        Return returnData = new Return(loanData);
+
+        returnDB.addReturn(returnData);
+
+        returner.disconnect(loanData);
+        returnedBook.disconnect();
+        loanData.disconnect();
+
+        loanDB.deleteLoan(bookID);
+
+        System.out.println("반납이 완료되었습니다!");
     }
 
     /**
@@ -199,41 +220,39 @@ public class NewLibMS
     }
 
     /**
-     * 책을 빌리는 메소드
+     * 현재 대출 가능한 책을 출력하는 메서드
      *
-     * @param  stID : 학생의 학번
-     *         bookID : 책 등록번호
      */
-    public void longTermBorrowBook(String stID, int bookID)
+    public void displayBooksForLoan()
     {
-        Book book = bookDB.search(bookID);
-        User user = userDB.search(stID);
-        book.display();
-        user.display();
-        boolean resultBook = book.check();
-        boolean resultUser = user.check();
-
-        if(resultBook == false && resultUser==false){
-            System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
-        }
-        else if(resultBook == true && resultUser == false){
-            System.out.println("이용자가 대출 불가능한 상태입니다!");
-        }
-        else if(resultBook == false && resultUser == true){
-            System.out.println("책이 대출 불가능한 상태입니다!");
-        }
-        else{
-            Loan loan = new Loan(user, book);
-
-            book.connect(loan);
-            loan.connect(book,user);            
-            user.connect(loan);
-
-            loan.setLongTermBorrowBookDueDate();
-
-            loan.display();
-            loanDB.addLoan(loan);
-        }
+        bookDB.displayBooksForLoan();
     }
 
+    /**
+     * 현재 대출중인 책을 출력하는 메서드
+     *
+     */
+    public void displayBooksOnLoan()
+    {
+        bookDB.displayBooksOnLoan();
+    }
+
+    /**
+     * 지금까지 수행된 모든 대출, 반납기록을 본다.
+     *
+     */
+    public void usedHistory()
+    {
+        
+    }
+
+    /**
+     * 대출현황을 조회할 학생이 현재 어떤 책을 대출하고 있는지 출력하는 메서드
+     *
+     * @param  stID : 대출현황을 조회할 학생의 학번
+     */
+    public void borrowerLoanStatus(String stID)
+    {
+
+    }
 }

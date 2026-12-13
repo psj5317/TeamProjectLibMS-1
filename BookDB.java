@@ -1,5 +1,4 @@
 import java.util.TreeSet;
-import java.util.Iterator;
 
 /**
  * 책 객체를 저장하는 클래스.
@@ -91,10 +90,8 @@ public class BookDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 현재 대출중인 책을 출력하는 메서드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
      */
     public void displayBooksOnLoan()
     {   
@@ -114,12 +111,10 @@ public class BookDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 현재 대출 가능한 책을 출력하는 메서드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
      */
-    public int sampleMethod(int y)
+    public void displayBooksForLoan()
     {
         Iterator<Book> it = bookDB.getDB().iterator();
         while(it.hasNext()){
