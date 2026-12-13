@@ -10,14 +10,7 @@ public class BookDB
 {      
     private int nextID = 0;
     TreeSet<Book> db;
-    boolean updateAllBooksOnLoan;
-    /**
-     * BookDB 클래스의 객체 생성자
-     *
-     */
-    public BookDB(){
-       
-    }
+    boolean updateAllBooksOnLoan = false;
 
     /**
      * 책을 저장할 데이터베이스를 초기화하는 메소드
@@ -78,36 +71,38 @@ public class BookDB
     }
 
     /**
-     * 현재 대출중인 책을 출력하는 메서드
+     * 현재 대출 가능한 책을 출력하는 메서드
      *
      */
     public void displayForLoanBookList()
     {   
-        for(Book book : this.db){
-            boolean checkResult = book.check();
+        updateAllBooksOnLoan = false;
+        for(Book borrowedBook : this.db){
+            boolean checkResult = borrowedBook.check();
             if(checkResult == true){
-                book.display();
-                updateAllBooksOnLoan = false;
+                borrowedBook.display();
+                updateAllBooksOnLoan = true;
             }
         }
-        if(updateAllBooksOnLoan){
+        if(updateAllBooksOnLoan == false){
             System.out.print("대출 가능한 책이 없습니다.");
         }
     }
 
     /**
-     * 현재 대출 가능한 책을 출력하는 메서드
+     * 현재 대출중인 책을 출력하는 메서드
      *
      */
     public void displayOnLoanBookList(){   
+        updateAllBooksOnLoan = true;
         for(Book book : this.db){
             boolean checkResult = book.check();
             if(checkResult == false){
                 book.display();
-                updateAllBooksOnLoan = true;
+                updateAllBooksOnLoan = false;
             }
         }
-        if(updateAllBooksOnLoan){
+        if(updateAllBooksOnLoan == true){
             System.out.print("대출 중인 책이 없습니다.");
         }
     } 

@@ -10,15 +10,7 @@ public class ReturnDB
 {   
     private ArrayList<Return> db;
     /**
-     * ReturnDB 클래스의 객체 생성자
-     */
-    public ReturnDB()
-    {
-
-    }
-
-    /**
-     * 반남 객체를 저장할 데이터베이스를 초기화하는 메소드
+     * 반납 객체를 저장할 데이터베이스를 초기화하는 메소드
      *
      */
     public void setReturnDB()
@@ -48,5 +40,4 @@ public class ReturnDB
             returnObj.display();
         }
     }
-
 }
