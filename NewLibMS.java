@@ -4,7 +4,7 @@ import java.util.*;
  * 도서관 관리 시스템 클래스
  *
  * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
- * @version (2026/12/05)
+ * @version (2026/12/13)
  */
 public class NewLibMS
 {
@@ -29,7 +29,39 @@ public class NewLibMS
         this.returnDB = new ReturnDB();
         returnDB.setReturnDB();
     }
-
+    
+        /**
+     * 이용자를 신규 등록하는 메소드 
+     *
+     * @param  stID : 이용자의 학번 , name : 이용자의 이름
+     */
+    public void registerNewBorrower(String stID, String name)
+    {   
+        boolean alreadyUser = userDB.contains(stID);
+        if(alreadyUser == true){
+            System.out.println("이미 등록된 이용자 입니다");
+        } else {
+            User user = new User(stID,name);
+            userDB.addUser(user);
+            System.out.println("신규 이용자 등록이 완료되었습니다.");
+        }
+    }
+    
+    /**
+     * 책을 등록하는 메소드
+     *
+     * @param  title : 책의 제목
+     *         author : 책의 저자
+     * 
+     */
+    public void registerNewBook(String title, String author)
+    {
+        int bookID = bookDB.getNewID();
+        Book book = new Book(bookID, title, author);
+        bookDB.addBook(book);
+        System.out.println("신규 책 등록이 완료되었습니다!");
+    }
+    
     /**
      * 책을 빌리는 메소드
      *
@@ -68,49 +100,17 @@ public class NewLibMS
     }
 
     /**
-     * 책을 등록하는 메소드
-     *
-     * @param  title : 책의 제목
-     *         author : 책의 저자
-     * 
-     */
-    public void registerNewBook(String title, String author)
-    {
-        int bookID = bookDB.getNewID();
-        Book book = new Book(bookID, title, author);
-        bookDB.addBook(book);
-        System.out.println("신규 책 등록이 완료되었습니다!");
-    }
-
-    /**
-     * 이용자를 신규 등록하는 메소드 
-     *
-     * @param  stID : 이용자의 학번 , name : 이용자의 이름
-     */
-    public void registerNewBorrower(String stID, String name)
-    {   
-        boolean alreadyUser = userDB.contains(stID);
-        if(alreadyUser == true){
-            System.out.println("이미 등록된 이용자 입니다");
-        } else {
-            User user = new User(stID,name);
-            userDB.addUser(user);
-            System.out.println("신규 이용자 등록이 완료되었습니다.");
-        }
-    }
-
-    /**
      * 책을 반납하는 메소드
      *
      * @param  bookID  반납할 책 등록번호
      */
     public void returnBook(int bookID)
     {
-        Book book = bookDB.search(bookID);
-        if(book.loanData == null){
+        Book borrowedBook = bookDB.search(bookID);
+        if(borrowedBook.loanData == null){
             System.out.println("대출 중인 책이 아님!");
         }else{
-            Loan loanData = book.loanData;
+            Loan loanData = borrowedBook.loanData;
             User borrower = loanData.borrower;
             boolean overdue = loanData.checkOverdue();
 
@@ -123,13 +123,31 @@ public class NewLibMS
             returnDB.addReturn(returnData);
 
             borrower.disconnect(loanData);
-            book.disconnect();
+            borrowedBook.disconnect();
             loanData.disconnect();
 
             loanDB.deleteLoan(bookID);
 
             System.out.println("반납이 완료되었습니다!");
         }
+    }
+    
+    /**
+     * 현재 대출중인 책을 출력하는 메서드
+     *
+     */
+    public void displayBooksOnLoan()
+    {
+        bookDB.displayBooksOnLoan();
+    }
+    
+    /**
+     * 현재 대출 가능한 책을 출력하는 메서드
+     *
+     */
+    public void displayBooksForLoan()
+    {
+        bookDB.displayBooksForLoan();
     }
 
     /**
@@ -181,39 +199,6 @@ public class NewLibMS
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public void displayBooksOnLoan()
-    {
-        bookDB.displayOnLoanBook();
-    }
-
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public void displayBooksForLoan()
-    {
-        Iterator<Book> it = bookDB.getDB().iterator();
-        while(it.hasNext()){
-            Book book = it.next();
-            boolean checkResult = book.check();
-            if(checkResult){
-                book.display();
-                bookDB.updateAllBooksOnLoan = false;
-            }
-        }
-        if(bookDB.updateAllBooksOnLoan){
-            System.out.print("대출 중인 책이 없습니다.");
-        }
-    }
-
-    /**
      * 책을 빌리는 메소드
      *
      * @param  stID : 학생의 학번
@@ -239,13 +224,13 @@ public class NewLibMS
         }
         else{
             Loan loan = new Loan(user, book);
-            
+
             book.connect(loan);
             loan.connect(book,user);            
             user.connect(loan);
-            
+
             loan.setLongTermBorrowBookDueDate();
-            
+
             loan.display();
             loanDB.addLoan(loan);
         }

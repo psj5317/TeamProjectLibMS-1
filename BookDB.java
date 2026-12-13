@@ -77,7 +77,7 @@ public class BookDB
         return db;
     }
 
-     /**
+    /**
      * 책 객체를 삭제하는 메소드
      *
      * @param  bookID : 삭제할 책의 책 등록번호
@@ -96,7 +96,7 @@ public class BookDB
      * @param  y  메소드의 샘플 파라미터
      * @return    x 와 y의 합
      */
-    public void displayOnLoanBook()
+    public void displayBooksOnLoan()
     {   
         Iterator<Book> it = db.iterator();
 
@@ -113,4 +113,25 @@ public class BookDB
         }
     }
 
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public int sampleMethod(int y)
+    {
+        Iterator<Book> it = bookDB.getDB().iterator();
+        while(it.hasNext()){
+            Book book = it.next();
+            boolean checkResult = book.check();
+            if(checkResult){
+                book.display();
+                bookDB.updateAllBooksOnLoan = false;
+            }
+        }
+        if(bookDB.updateAllBooksOnLoan){
+            System.out.print("대출 중인 책이 없습니다.");
+        }
+    }
 }
