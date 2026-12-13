@@ -59,12 +59,15 @@ public class NewLibMS
 
         if(resultBook == false && resultUser==false){
             System.out.println("책과 이용자 모두 대출 불가능한 상태입니다!");
+            return;
         }
         else if(resultBook == true && resultUser == false){
             System.out.println("이용자가 대출 불가능한 상태입니다!");
+            return;
         }
         else if(resultBook == false && resultUser == true){
             System.out.println("책이 대출 불가능한 상태입니다!");
+            return;
         }
         else{
             Loan loanData = new Loan(borrower, borrowedBook);
