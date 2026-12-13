@@ -1,4 +1,4 @@
-import java.util.TreeSet;
+import java.util.*;
 
 /**
  * 책 객체를 저장하는 클래스.
@@ -6,7 +6,7 @@ import java.util.TreeSet;
  * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
  * @version (2026/11/29)
  */
-public class BookDB
+public class BookDB implements Comparable<Book>
 {      
     private int nextID = 0;
     TreeSet<Book> db;
@@ -128,5 +128,17 @@ public class BookDB
         if(bookDB.updateAllBooksOnLoan){
             System.out.print("대출 중인 책이 없습니다.");
         }
+    } 
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public int comepareTo(Book o)
+    {
+           
     }
+
 }
