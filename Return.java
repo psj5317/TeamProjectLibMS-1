@@ -8,8 +8,8 @@ import java.time.LocalDate;
  */
 public class Return
 {
-    private Book returnBook;
-    private User returnUser;
+    private Book returnedBook;
+    private User returner;
     private LocalDate loanDate;
     private LocalDate returnDate;
     private boolean overdue;
@@ -20,8 +20,8 @@ public class Return
     public Return(Loan loan)
     {
         this.returnDate = LocalDate.now();
-        this.returnBook = loan.borrowedBook;
-        this.returnUser = loan.borrower;
+        this.returnedBook = loan.borrowedBook;
+        this.returner = loan.borrower;
         this.loanDate = loan.getLoanDate();
         if(loan.checkOverdue()){
             this.overdue = loan.checkOverdue();
@@ -29,15 +29,24 @@ public class Return
     } 
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 반납정보를 출력하는 메서드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
      */
     public void display()
     {
-        
+        String returnStatusDisplay = "";
+        if(overdue == true){
+            returnStatusDisplay = "연체반납";
+        }
+        else{
+            returnStatusDisplay = "정상반납";
+        }
+        System.out.println("대출된 책 정보"); 
+        this.returnedBook.display();
+        System.out.println("대출 이용자 정보");
+        this.returner.display();
+        System.out.println("대출일자 : " + this.loanDate);
+        System.out.println("반납일자 : " + this.returnDate);
+        System.out.println("반납유형 : " + returnStatusDisplay);
     }
-
-
 }

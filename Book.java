@@ -4,7 +4,7 @@
  *
  *
  * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
- * @version (2026/11/29)
+ * @version (2026/12/13)
  */
 public class Book implements Comparable
 {
@@ -20,7 +20,6 @@ public class Book implements Comparable
         this.bookID = bookID;
         this.title = title;
         this.author = author;
-
     }
 
     /**
@@ -29,7 +28,7 @@ public class Book implements Comparable
      */
     public void display()
     {
-
+        System.out.println("책 등록번호[" + bookID + "] , 책 제목 : " + title + " , 저자 : " + author);
     }
 
     /**

@@ -5,7 +5,7 @@ import java.util.ArrayList;
  * 사용자 객체의 속성과 메소드가 담겨있는 User클래스.
  *
  * @author (2023320012 강성하,202332010박성준,202332029정지후,202332006정준영)
- * @version (2026/11/09)
+ * @version (2026/12/13)
  */
 public class User 
 {
@@ -30,7 +30,7 @@ public class User
      */
     public void display()
     {
-
+        System.out.println("학번[" + stID + "] , " + "이름 : " + name);
     }
 
     /**

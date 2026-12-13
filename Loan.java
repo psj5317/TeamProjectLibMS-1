@@ -31,7 +31,12 @@ public class Loan
      */
     public void display()
     {
-        
+        System.out.println("대출된 책 정보"); 
+        this.borrowedBook.display();
+        System.out.println("대출 이용자 정보");
+        this.borrower.display();
+        System.out.println("대출일자 : " + this.loanDate);
+        System.out.println("반납기한 : " + this.dueDate);
     }
 
     /**
