@@ -65,17 +65,6 @@ public class BookDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public TreeSet<Book> getDB()
-    {
-        return db;
-    }
-
-    /**
      * 책 객체를 삭제하는 메소드
      *
      * @param  bookID : 삭제할 책의 책 등록번호
@@ -92,20 +81,17 @@ public class BookDB
      * 현재 대출중인 책을 출력하는 메서드
      *
      */
-    public void displayBooksOnLoan()
+    public void displayForLoanBookList()
     {   
-        Iterator<Book> it = db.iterator();
-
-        while(it.hasNext()){
-            Book book = it.next();
+        for(Book book : this.db){
             boolean checkResult = book.check();
-            if(checkResult == false){
+            if(checkResult == true){
                 book.display();
                 updateAllBooksOnLoan = false;
             }
         }
         if(updateAllBooksOnLoan){
-            System.out.print("대출 중인 책이 없습니다.");
+            System.out.print("대출 가능한 책이 없습니다.");
         }
     }
 
@@ -113,18 +99,15 @@ public class BookDB
      * 현재 대출 가능한 책을 출력하는 메서드
      *
      */
-    public void displayBooksForLoan(){   
-        BookDB bookDB = new BookDB();
-        Iterator<Book> it = bookDB.getDB().iterator();
-        while(it.hasNext()){
-            Book book = it.next();
+    public void displayOnLoanBookList(){   
+        for(Book book : this.db){
             boolean checkResult = book.check();
-            if(checkResult){
+            if(checkResult == false){
                 book.display();
-                bookDB.updateAllBooksOnLoan = false;
+                updateAllBooksOnLoan = true;
             }
         }
-        if(bookDB.updateAllBooksOnLoan){
+        if(updateAllBooksOnLoan){
             System.out.print("대출 중인 책이 없습니다.");
         }
     } 

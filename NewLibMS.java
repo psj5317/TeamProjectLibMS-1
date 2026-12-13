@@ -225,7 +225,7 @@ public class NewLibMS
      */
     public void displayBooksForLoan()
     {
-        bookDB.displayBooksForLoan();
+        bookDB.displayForLoanBookList();
     }
 
     /**
@@ -234,9 +234,9 @@ public class NewLibMS
      */
     public void displayBooksOnLoan()
     {
-        bookDB.displayBooksOnLoan();
+        bookDB.displayOnLoanBookList();
     }
-
+    
     /**
      * 지금까지 수행된 모든 대출, 반납기록을 본다.
      *

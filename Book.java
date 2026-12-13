@@ -60,9 +60,9 @@ public class Book implements Comparable
      *
      * @param  loan : 링크시킬 대출객체
      */
-    public void connect(Loan loan)
+    public void connect(Loan loanData)
     {
-        this.loanData = loan;
+        this.loanData = loanData;
     }
 
     /**

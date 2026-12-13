@@ -40,10 +40,10 @@ public class Loan
      * @param  borrowedBook 링크시킬 대출 객체
      *         borrower 링크시킬 이용자 객체
      */
-    public void connect(Book book, User user)
+    public void connect(Book borrowedBook, User borrower)
     {
-        this.borrower = user;
-        this.borrowedBook = book;
+        this.borrower = borrower;
+        this.borrowedBook = borrowedBook;
     }
 
     /**

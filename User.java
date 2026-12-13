@@ -30,7 +30,7 @@ public class User
      */
     public void display()
     {
-        
+
     }
 
     /**
@@ -41,6 +41,17 @@ public class User
     public boolean check()
     {
         return this.loanList.size() < 3;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public boolean checkMaxLoan()
+    {
+        return true;
     }
 
     /**
@@ -82,5 +93,17 @@ public class User
     {
         loanList.remove(loan);
     }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void printLoanList()
+    {
+        
+    }
+
 
 }
