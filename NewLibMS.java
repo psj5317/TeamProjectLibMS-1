@@ -286,7 +286,6 @@ public class NewLibMS
             System.out.println("등록되지 않은 이용자입니다~!");
             return;
         }
-
         borrower.printLoanList();
     }
 }

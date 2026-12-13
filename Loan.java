@@ -31,7 +31,7 @@ public class Loan
      */
     public void display()
     {
-
+        
     }
 
     /**
@@ -99,7 +99,7 @@ public class Loan
      * 장기대출시 반납일을 재설정하는 메소드
      *
      */
-    public void setLongTermBorrowBookDueDate()
+    public void setLongTermBorrowDueDate()
     {
         this.dueDate = loanDate.plusDays(90);
     }
