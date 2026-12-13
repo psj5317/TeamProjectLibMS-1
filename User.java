@@ -95,11 +95,16 @@ public class User
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 이용자의 현재 대출목록을 출력한다.
      *
      */
     public void printLoanList()
     {
-        
+        for(Loan loanData : loanList){
+            loanData.display();
+        }
+        if(loanList.size() == 0){
+            System.out.println("대출중인 책이 없습니다~!");
+        }
     }
 }
