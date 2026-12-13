@@ -37,5 +37,8 @@ public class ReturnDB
         for(Return returnObj : this.db){
             returnObj.display();
         }
+        if(this.db.size() == 0){
+            System.out.println("조회할 기록이 없습니다");
+        }
     }
 }
