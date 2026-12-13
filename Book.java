@@ -75,14 +75,16 @@ public class Book implements Comparable
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * TreeSet의 정렬을 NewLibMS에 맞게 Override 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  otherBook : 비교할 책 객체
+     * @return  비교할 책 객체의 고유번호와 현재 책 고유번호를 비교하여
+     * 같으면 0, 현재 책 객체의 고유번호가 비교할 책 객체의 고유번호보다 더 높으면 1, 낮으면 -1을 반환
+     *                  
      */
-    public int compareTo(Object obj)
+    public int compareTo(Object otherBook)
     {
-        Book book = (Book)obj;
+        Book book = (Book)otherBook;
         if(book.bookID == this.bookID){
             return 0;
         } else if(book.bookID < this.bookID){
@@ -90,7 +92,7 @@ public class Book implements Comparable
         } else{
             return -1;
         }
-    }  
+    }
     
 
 }
